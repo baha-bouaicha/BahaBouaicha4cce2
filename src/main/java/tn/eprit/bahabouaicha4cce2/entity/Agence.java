@@ -3,7 +3,6 @@ package tn.eprit.bahabouaicha4cce2.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import java.util.Set;
 
 @Entity
 @Getter
@@ -13,7 +12,6 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Agence {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long idAgence;
@@ -22,10 +20,4 @@ public class Agence {
     String ville;
     String adresse;
     String telephone;
-
-    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
-    Set<Employe> employes;
-
-    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
-    Set<Vehicule> vehicules;
 }

@@ -5,7 +5,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
-import java.util.Set;
 
 @Entity
 @Getter
@@ -15,7 +14,6 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Vehicule {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long idVehicule;
@@ -31,19 +29,4 @@ public class Vehicule {
 
     @Enumerated(EnumType.STRING)
     StatutVehicule statut;
-
-    @ManyToOne
-
-    Agence agence;
-
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
-
-    Set<Maintenance> maintenances ;
-
-    @ManyToMany
-
-    Set<Equipement> equipements;
-
-    @OneToMany(mappedBy = "vehicule")
-    Set<Reservation> reservations ;
 }
