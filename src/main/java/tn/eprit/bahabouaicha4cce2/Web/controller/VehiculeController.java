@@ -60,9 +60,21 @@ public class VehiculeController {
         return iVehiculeService.assignToAgence(idVehicule, idAgence);
     }
 
+    @Operation(summary = "Désaffecter un véhicule d'une agence")
+    @PutMapping("/{idVehicule}/unassign-to-agence/{idAgence}")
+    public Vehicule unassignToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return iVehiculeService.unassignToAgence(idVehicule, idAgence);
+    }
+
     @Operation(summary = "Affecter un équipement à un véhicule")
     @PutMapping("/{idVehicule}/assign-equipement/{idEquipement}")
     public Vehicule assignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return iVehiculeService.assignEquipementToVehicule(idVehicule, idEquipement);
+    }
+
+    @Operation(summary = "Désaffecter un équipement d'un véhicule")
+    @PutMapping("/{idVehicule}/unassign-equipement/{idEquipement}")
+    public Vehicule unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return iVehiculeService.unassignEquipementFromVehicule(idVehicule, idEquipement);
     }
 }

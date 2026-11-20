@@ -64,12 +64,31 @@ public class VehiculeServices implements IVehiculeService {
     }
 
     @Override
+    public Vehicule unassignToAgence(Long idVehicule, Long idAgence) {
+        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        if (vehicule.getAgence() != null
+                && vehicule.getAgence().getIdAgence().equals(idAgence)) {
+            vehicule.setAgence(null);
+        }
+        return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
     public Vehicule assignEquipementToVehicule(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
                 .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
         Equipement equipement = iEquipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable: " + idEquipement));
         vehicule.getEquipements().add(equipement);
+        return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public Vehicule unassignEquipementFromVehicule(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        vehicule.getEquipements().removeIf(e -> e.getIdEquipement().equals(idEquipement));
         return iVehiculeRepository.save(vehicule);
     }
 }
