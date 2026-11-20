@@ -5,6 +5,8 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -29,4 +31,15 @@ public class Vehicule {
 
     @Enumerated(EnumType.STRING)
     StatutVehicule statut;
+
+    @ManyToOne
+    @JoinColumn(name = "agence_id")
+    Agence agence;
+
+    @ManyToMany
+    @JoinTable(name = "vehicule_equipement",
+            joinColumns = @JoinColumn(name = "vehicule_id"),
+            inverseJoinColumns = @JoinColumn(name = "equipement_id"))
+    @Builder.Default
+    Set<Equipement> equipements = new HashSet<>();
 }
