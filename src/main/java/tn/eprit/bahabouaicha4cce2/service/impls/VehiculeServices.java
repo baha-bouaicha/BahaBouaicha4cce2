@@ -40,7 +40,7 @@ public class VehiculeServices implements IVehiculeService {
         Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
                 .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
 
-        // Nستعملou MapStruct hna
+
         return vehiculeMapper.toDto(vehicule);
     }
 
@@ -73,7 +73,7 @@ public class VehiculeServices implements IVehiculeService {
         return iVehiculeRepository.save(vehicule);
     }
 
-    // 👇 7allina hedhi w 3awdna l'mapping b yeddina
+
     @Override
     public VehiculeDTO addVehiculeFromDTO(VehiculeDTO dto) {
         Vehicule vehicule = new Vehicule();
@@ -91,7 +91,7 @@ public class VehiculeServices implements IVehiculeService {
 
         Vehicule saved = iVehiculeRepository.save(vehicule);
 
-        // Nستعملou MapStruct bech nrj3ou DTO
+
         return vehiculeMapper.toDto(saved);
     }
 

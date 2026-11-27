@@ -8,13 +8,13 @@ import java.util.List;
 public interface IVehiculeService {
     Vehicule addVehicule(Vehicule vehicule);
     Vehicule getVehicule(Long id);
-    VehiculeDTO getVehiculeDto(Long id);                 // 👈 mawjouda fil impl b @Override
+    VehiculeDTO getVehiculeDto(Long id);
     Vehicule updateVehicule(Vehicule vehicule);
     void deleteVehicule(Long id);
     List<Vehicule> getAllVehicules();
 
     Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
-    VehiculeDTO addVehiculeFromDTO(VehiculeDTO dto);      // 👈 baddel return type l VehiculeDTO
+    VehiculeDTO addVehiculeFromDTO(VehiculeDTO dto);
 
     Vehicule assignToAgence(Long idVehicule, Long idAgence);
     Vehicule unassignToAgence(Long idVehicule, Long idAgence);
@@ -22,5 +22,5 @@ public interface IVehiculeService {
     Vehicule assignEquipementToVehicule(Long idVehicule, Long idEquipement);
     Vehicule unassignEquipementFromVehicule(Long idVehicule, Long idEquipement);
 
-    //VehiculeDTO toDto(Vehicule vehicule);                 // 👈 b9at (impl fiha @Override)
+    //VehiculeDTO toDto(Vehicule vehicule);
 }
