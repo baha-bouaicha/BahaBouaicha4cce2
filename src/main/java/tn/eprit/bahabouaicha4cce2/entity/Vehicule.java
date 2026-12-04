@@ -44,7 +44,7 @@ public class Vehicule {
     @Builder.Default
     Set<Equipement> equipements = new HashSet<>();
 
-    // 👇 Zidna l'relation hedhi (bech l'requête mte3ek tekhdem)
+
     @OneToMany(mappedBy = "vehicule")
     List<Reservation> reservations;
 }
