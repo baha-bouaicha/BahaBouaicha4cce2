@@ -1,8 +1,10 @@
 package tn.eprit.bahabouaicha4cce2.service;
 
 import tn.eprit.bahabouaicha4cce2.Web.dto.VehiculeDTO;
+import tn.eprit.bahabouaicha4cce2.entity.CategorieVehicule;
 import tn.eprit.bahabouaicha4cce2.entity.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -22,5 +24,6 @@ public interface IVehiculeService {
     Vehicule assignEquipementToVehicule(Long idVehicule, Long idEquipement);
     Vehicule unassignEquipementFromVehicule(Long idVehicule, Long idEquipement);
 
-    //VehiculeDTO toDto(Vehicule vehicule);
+    List<Vehicule> listerVehiculesParCategorie(CategorieVehicule categorie);
+    List<Vehicule> listerVehiculesParCategorieEtTarif(CategorieVehicule categorie, BigDecimal min, BigDecimal max);
 }

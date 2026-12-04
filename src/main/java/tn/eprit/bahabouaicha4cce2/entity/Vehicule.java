@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
+import java.util.List; // 👈 Zid hedha
 import java.util.Set;
 
 @Entity
@@ -42,4 +43,8 @@ public class Vehicule {
             inverseJoinColumns = @JoinColumn(name = "equipement_id"))
     @Builder.Default
     Set<Equipement> equipements = new HashSet<>();
+
+    // 👇 Zidna l'relation hedhi (bech l'requête mte3ek tekhdem)
+    @OneToMany(mappedBy = "vehicule")
+    List<Reservation> reservations;
 }

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tn.eprit.bahabouaicha4cce2.Web.dto.VehiculeDTO;
 import tn.eprit.bahabouaicha4cce2.Web.mapper.VehiculeMapper;
 import tn.eprit.bahabouaicha4cce2.entity.Agence;
+import tn.eprit.bahabouaicha4cce2.entity.CategorieVehicule;
 import tn.eprit.bahabouaicha4cce2.entity.Equipement;
 import tn.eprit.bahabouaicha4cce2.entity.Vehicule;
 import tn.eprit.bahabouaicha4cce2.repository.IAgenceRepository;
@@ -13,6 +14,7 @@ import tn.eprit.bahabouaicha4cce2.repository.IEquipementRepository;
 import tn.eprit.bahabouaicha4cce2.repository.IVehiculeRepository;
 import tn.eprit.bahabouaicha4cce2.service.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -37,11 +39,7 @@ public class VehiculeServices implements IVehiculeService {
 
     @Override
     public VehiculeDTO getVehiculeDto(Long idVehicule) {
-        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
-
-
-        return vehiculeMapper.toDto(vehicule);
+        return vehiculeMapper.toDto(getVehicule(idVehicule));
     }
 
     @Override
@@ -73,7 +71,6 @@ public class VehiculeServices implements IVehiculeService {
         return iVehiculeRepository.save(vehicule);
     }
 
-
     @Override
     public VehiculeDTO addVehiculeFromDTO(VehiculeDTO dto) {
         Vehicule vehicule = new Vehicule();
@@ -89,16 +86,12 @@ public class VehiculeServices implements IVehiculeService {
             vehicule.setAgence(agence);
         }
 
-        Vehicule saved = iVehiculeRepository.save(vehicule);
-
-
-        return vehiculeMapper.toDto(saved);
+        return vehiculeMapper.toDto(iVehiculeRepository.save(vehicule));
     }
 
     @Override
     public Vehicule assignToAgence(Long idVehicule, Long idAgence) {
-        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        Vehicule vehicule = getVehicule(idVehicule);
         Agence agence = iAgenceRepository.findById(idAgence)
                 .orElseThrow(() -> new EntityNotFoundException("Agence introuvable: " + idAgence));
         vehicule.setAgence(agence);
@@ -107,8 +100,7 @@ public class VehiculeServices implements IVehiculeService {
 
     @Override
     public Vehicule unassignToAgence(Long idVehicule, Long idAgence) {
-        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        Vehicule vehicule = getVehicule(idVehicule);
         if (vehicule.getAgence() != null
                 && vehicule.getAgence().getIdAgence().equals(idAgence)) {
             vehicule.setAgence(null);
@@ -118,8 +110,7 @@ public class VehiculeServices implements IVehiculeService {
 
     @Override
     public Vehicule assignEquipementToVehicule(Long idVehicule, Long idEquipement) {
-        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        Vehicule vehicule = getVehicule(idVehicule);
         Equipement equipement = iEquipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable: " + idEquipement));
         vehicule.getEquipements().add(equipement);
@@ -128,22 +119,19 @@ public class VehiculeServices implements IVehiculeService {
 
     @Override
     public Vehicule unassignEquipementFromVehicule(Long idVehicule, Long idEquipement) {
-        Vehicule vehicule = iVehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + idVehicule));
+        Vehicule vehicule = getVehicule(idVehicule);
         vehicule.getEquipements().removeIf(e -> e.getIdEquipement().equals(idEquipement));
         return iVehiculeRepository.save(vehicule);
     }
 
-    //@Override
-    //public VehiculeDTO toDto(Vehicule vehicule) {
-    //VehiculeDTO dto = new VehiculeDTO();
-    // dto.setImmatriculation(vehicule.getImmatriculation());
-    //dto.setMarque(vehicule.getMarque());
-    // dto.setModele(vehicule.getModele());
-    // dto.setTarif(vehicule.getTarifJournalier());
-    //if (vehicule.getAgence() != null) {
-    //dto.setNomAgence(vehicule.getAgence().getNom());
-    // }
-    // return dto;
-    //}
+    @Override
+    public List<Vehicule> listerVehiculesParCategorie(CategorieVehicule categorie) {
+        return iVehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> listerVehiculesParCategorieEtTarif(
+            CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
 }

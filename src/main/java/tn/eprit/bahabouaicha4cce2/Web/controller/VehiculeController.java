@@ -7,9 +7,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.eprit.bahabouaicha4cce2.Web.dto.VehiculeDTO;
+import tn.eprit.bahabouaicha4cce2.entity.CategorieVehicule;
 import tn.eprit.bahabouaicha4cce2.entity.Vehicule;
 import tn.eprit.bahabouaicha4cce2.service.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -20,7 +22,6 @@ public class VehiculeController {
 
     private final IVehiculeService iVehiculeService;
 
-    // ---------- POST ----------
     @Operation(summary = "Ajouter un véhicule (entité)")
     @PostMapping
     public Vehicule add(@RequestBody Vehicule vehicule) {
@@ -33,7 +34,6 @@ public class VehiculeController {
         return iVehiculeService.addVehiculeFromDTO(dto);
     }
 
-    // ---------- GET ----------
     @Operation(summary = "Récupérer un véhicule par id (entité)")
     @GetMapping("/{id}")
     public Vehicule getVehicule(@PathVariable Long id) {
@@ -53,7 +53,21 @@ public class VehiculeController {
         return iVehiculeService.getAllVehicules();
     }
 
-    // ---------- PUT update ----------
+    @Operation(summary = "Lister les véhicules par catégorie")
+    @GetMapping("/categorie/{categorie}")
+    public List<Vehicule> listerVehiculesParCategorie(@PathVariable CategorieVehicule categorie) {
+        return iVehiculeService.listerVehiculesParCategorie(categorie);
+    }
+
+    @Operation(summary = "Lister les véhicules par catégorie et tarif (entre min et max)")
+    @GetMapping("/categorie/{categorie}/tarif")
+    public List<Vehicule> listerParCategorieEtTarif(
+            @PathVariable CategorieVehicule categorie,
+            @RequestParam BigDecimal min,
+            @RequestParam BigDecimal max) {
+        return iVehiculeService.listerVehiculesParCategorieEtTarif(categorie, min, max);
+    }
+
     @Operation(summary = "Modifier un véhicule")
     @ApiResponse(responseCode = "200", description = "Véhicule modifié")
     @PutMapping("/{id}")
@@ -62,7 +76,6 @@ public class VehiculeController {
         return iVehiculeService.updateVehicule(vehicule);
     }
 
-    // ---------- DELETE ----------
     @Operation(summary = "Supprimer un véhicule")
     @ApiResponse(responseCode = "204", description = "Véhicule supprimé")
     @DeleteMapping("/{id}")
@@ -71,7 +84,6 @@ public class VehiculeController {
         return ResponseEntity.noContent().build();
     }
 
-    // ---------- Affectations agence ----------
     @Operation(summary = "Affecter un véhicule à une agence")
     @PutMapping("/{idVehicule}/assign-to-agence/{idAgence}")
     public Vehicule assignToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
@@ -84,7 +96,6 @@ public class VehiculeController {
         return iVehiculeService.unassignToAgence(idVehicule, idAgence);
     }
 
-    // ---------- Affectations équipement ----------
     @Operation(summary = "Affecter un équipement à un véhicule")
     @PutMapping("/{idVehicule}/assign-equipement/{idEquipement}")
     public Vehicule assignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
