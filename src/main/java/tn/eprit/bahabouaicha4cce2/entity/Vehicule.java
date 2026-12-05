@@ -1,12 +1,12 @@
 package tn.eprit.bahabouaicha4cce2.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
-import java.util.List; // 👈 Zid hedha
 import java.util.Set;
 
 @Entity
@@ -37,14 +37,20 @@ public class Vehicule {
     @JoinColumn(name = "agence_id")
     Agence agence;
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToMany
     @JoinTable(name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "vehicule_id"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id"))
     @Builder.Default
     Set<Equipement> equipements = new HashSet<>();
 
+    @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    @Builder.Default
+    Set<Reservation> reservations = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")
-    List<Reservation> reservations;
+    @JsonIgnore
+    @Builder.Default
+    Set<Maintenance> maintenances = new HashSet<>();
 }
