@@ -11,6 +11,7 @@ import tn.eprit.bahabouaicha4cce2.entity.CategorieVehicule;
 import tn.eprit.bahabouaicha4cce2.entity.Vehicule;
 import tn.eprit.bahabouaicha4cce2.service.IVehiculeService;
 
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -107,4 +108,6 @@ public class VehiculeController {
     public Vehicule unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return iVehiculeService.unassignEquipementFromVehicule(idVehicule, idEquipement);
     }
+
+
 }

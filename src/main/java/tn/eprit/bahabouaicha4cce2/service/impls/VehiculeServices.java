@@ -1,7 +1,12 @@
 package tn.eprit.bahabouaicha4cce2.service.impls;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.ExcludeSuperclassListeners;
 import lombok.RequiredArgsConstructor;
+import lombok.ToString;
+import lombok.experimental.FieldNameConstants;
+import lombok.extern.slf4j.Slf4j; // 👈 Zid hedha lil logger
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.eprit.bahabouaicha4cce2.Web.dto.VehiculeDTO;
 import tn.eprit.bahabouaicha4cce2.Web.mapper.VehiculeMapper;
@@ -13,12 +18,16 @@ import tn.eprit.bahabouaicha4cce2.repository.IAgenceRepository;
 import tn.eprit.bahabouaicha4cce2.repository.IEquipementRepository;
 import tn.eprit.bahabouaicha4cce2.repository.IVehiculeRepository;
 import tn.eprit.bahabouaicha4cce2.service.IVehiculeService;
+import org.springframework.transaction.annotation.Transactional;
+
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class VehiculeServices implements IVehiculeService {
 
     private final IVehiculeRepository iVehiculeRepository;
@@ -32,6 +41,7 @@ public class VehiculeServices implements IVehiculeService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Vehicule getVehicule(Long id) {
         return iVehiculeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable: " + id));
@@ -73,11 +83,8 @@ public class VehiculeServices implements IVehiculeService {
 
     @Override
     public VehiculeDTO addVehiculeFromDTO(VehiculeDTO dto) {
-        Vehicule vehicule = new Vehicule();
-        vehicule.setImmatriculation(dto.getImmatriculation());
-        vehicule.setMarque(dto.getMarque());
-        vehicule.setModele(dto.getModele());
-        vehicule.setTarifJournalier(dto.getTarif());
+        // 👇 Hna baddelna b MapStruct kima tlebt 9bal
+        Vehicule vehicule = vehiculeMapper.toEntity(dto);
 
         if (dto.getNomAgence() != null && !dto.getNomAgence().isBlank()) {
             Agence agence = iAgenceRepository.findByNom(dto.getNomAgence())
@@ -133,5 +140,10 @@ public class VehiculeServices implements IVehiculeService {
     public List<Vehicule> listerVehiculesParCategorieEtTarif(
             CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
         return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+    @Scheduled(cron = "0 0 8 2 * MON")
+    @Override
+    public void alert() {
+        log.info("ALERT");
     }
 }

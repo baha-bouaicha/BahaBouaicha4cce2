@@ -15,4 +15,12 @@ public interface VehiculeMapper {
     @Mapping(source = "tarifJournalier", target = "tarif")
     @Mapping(source = "agence.nom", target = "nomAgence")
     VehiculeDTO toDto(Vehicule vehicule);
+
+    // 2. Conversion mel DTO l Entity (toEntity) - Kima tlebt b dhabt
+    @Mapping(source = "immatriculation", target = "immatriculation", ignore = true)
+    @Mapping(source = "marque", target = "marque")
+    @Mapping(source = "modele", target = "modele")
+    @Mapping(source = "tarif", target = "tarifJournalier", ignore = true)
+    @Mapping(source = "nomAgence", target = "agence.nom", ignore = true)
+    Vehicule toEntity(VehiculeDTO vehiculeDTO);
 }

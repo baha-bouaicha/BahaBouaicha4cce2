@@ -2,7 +2,9 @@ package tn.eprit.bahabouaicha4cce2;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling; // 👈 Zid hedha
 
+@EnableScheduling
 @SpringBootApplication
 public class BahaBouaicha4cce2Application {
 

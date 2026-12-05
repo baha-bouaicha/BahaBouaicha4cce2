@@ -26,4 +26,5 @@ public interface IVehiculeService {
 
     List<Vehicule> listerVehiculesParCategorie(CategorieVehicule categorie);
     List<Vehicule> listerVehiculesParCategorieEtTarif(CategorieVehicule categorie, BigDecimal min, BigDecimal max);
+    void alert();
 }
